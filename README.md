@@ -96,12 +96,20 @@ This project includes required `data-testid` attributes for automated testing:
 
 ---
 
+## Live Demo
+
+You can view the live project here:  
+https://todo-itemcard.netlify.app/
+
+---
+
 ## How to Run
 
-1. Clone or download the project
-2. Open the folder in VS Code
-3. Open `index.html` in your browser
-   - OR use Live Server extension for auto-refresh
+1. Clone or download the project  
+2. Open the folder in VS Code  
+3. Open `index.html` in your browser  
+   - OR use the Live Server extension for auto-refresh
+
 
 ---
 
