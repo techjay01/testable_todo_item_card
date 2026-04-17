@@ -15,10 +15,22 @@ function updateTimeRemaining() {
     let text = "";
 
     if (diff < 0) {
-        const overdueHours = Math.abs(hours);
-        text = `Overdue by ${overdueHours} hour${overdueHours !== 1 ? "s" : ""}`;
+        const overdueMinutes = Math.abs(minutes); 
+        const overdueHours = Math.abs(hours); 
+        const overdueDays = Math.abs(days); 
+        
+        if (overdueMinutes < 60) { 
+            text = `Overdue by ${overdueMinutes} minute${overdueMinutes !== 1 ? "s" : ""}`;
+        } else if (overdueHours < 24) { 
+            text = `Overdue by ${overdueHours} hour${overdueHours !== 1 ? "s" : ""}`; 
+        } else { 
+            text = `Overdue by ${overdueDays} day${overdueDays !== 1 ? "s" : ""}`; 
+        }
+
     } else if (minutes < 1) {
         text = "Due now!";
+    } else if (minutes < 60) { 
+        text = `Due in ${minutes} minute${minutes !== 1 ? "s" : ""}`;
     } else if (hours < 24) {
         text = `Due in ${hours} hour${hours !== 1 ? "s" : ""}`;
     } else if (days === 1) {
