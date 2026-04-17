@@ -1,87 +1,162 @@
-# Todo Card Component
+# Todo Card Component — Stage 1a (Advanced Interactive Version)
 
-A clean, accessible, and responsive Todo / Task Card built with **HTML, CSS, and vanilla JavaScript**.  
-This project is designed for component testing, accessibility validation, and frontend UI practice.
+A fully interactive, stateful, and accessible Todo Card built with **HTML, CSS, and vanilla JavaScript** as part of the HNG Internship Frontend Track (Stage 1a).
 
----
-
-## Live Features
-
-- Task card UI with modern design
-- Priority and status indicators
-- Countdown / time-remaining logic (auto-updates)
-- Due date formatting
-- Completion toggle with visual feedback
-- Editable and deletable task actions (dummy handlers)
-- Responsive layout (mobile → desktop)
-- Fully keyboard accessible
+This project extends the Stage 0 Todo Card into a more app-like component with editing, status control, expand/collapse behavior, and improved state management.
 
 ---
 
-## Tech Stack
+## Live Demo
 
-- HTML5 (semantic structure)
-- CSS3 (Flexbox, responsive design)
-- Vanilla JavaScript (DOM manipulation + time logic)
+https://todo-itemcard.netlify.app/
+
+---
+
+## What’s New in Stage 1a (vs Stage 0)
+
+This version introduces stateful interactions and richer UI behavior.
+
+### Major Enhancements
+
+- Edit Mode (full update flow)
+  - Edit title, description, priority, and due date
+  - Save / Cancel functionality
+  - Instant UI updates
+
+- Central State Management
+  - Single `state` object controls all data
+  - Keeps UI consistent and predictable
+
+- Status Control System
+  - Pending / In Progress / Done
+  - Fully synced with checkbox and UI
+
+- Expand / Collapse Feature
+  - Collapsible description section
+  - Accessible toggle with ARIA support
+
+- Priority Visual System
+  - Dynamic border and indicator dot
+  - Color changes based on priority level
+
+- Time Tracking Improvements
+  - Shows:
+    - Due in X time
+    - Overdue by X time
+  - Updates every 60 seconds
+  - Stops when task is completed
+
+- Overdue Indicator
+  - Visual warning for overdue tasks
+  - Red accent styling
+
+---
+
+## Key Design Decisions
+
+### Centralized State
+All data is managed in a single object:
+
+```js
+state = {
+  title,
+  description,
+  priority,
+  status,
+  dueDate
+}
+
+This ensures all UI elements stay in sync.
+
+---
+
+## Render + Sync Pattern
+
+- `render()` → updates UI  
+- `syncStatus()` → handles state changes  
+- `updateTime()` → manages time logic  
+
+This separation improves structure and maintainability.
+
+---
+
+## Accessibility First
+
+- Semantic HTML (`article`, `form`, `button`, `time`)  
+- ARIA attributes for expand/collapse  
+- Keyboard navigation support  
+- `aria-live="polite"` for time updates  
 
 ---
 
 ## Features Breakdown
 
-### Task Card
-Displays a single todo item inside a styled card layout.
-
-### Time Remaining
-Automatically calculates time left until due date:
-- "Due now!"
-- "Due in X minutes/hours/days"
-- "Overdue by X time"
-
-Updates every 60 seconds.
-
-### Completion Toggle
-- Checkbox marks task as complete
-- Strikes through title when done
-- Updates status to "Done"
-
-### Priority & Status
-- Priority badge (e.g. High)
-- Status indicator (Pending / Done)
-
-### Tags
-Supports multiple category tags like:
-- work
-- urgent
-- design
-
-### Actions
-- Edit button (logs to console)
-- Delete button (shows alert)
+### Edit Mode
+- Opens editable form  
+- Update task details  
+- Save or cancel changes  
+- Focus returns to Edit button after closing  
 
 ---
 
-## Responsive Design
-
-- Mobile: full-width stacked layout
-- Desktop: centered card (max-width 480px)
-- No overflow issues on small screens (320px+ supported)
+### Status System
+- Checkbox toggles "Done"  
+- Dropdown allows manual status updates  
+- Fully synchronized UI state  
 
 ---
 
-## Accessibility
+### Expand / Collapse
+- Long description is collapsible  
+- Improves readability on small screens  
 
-- Semantic HTML (`article`, `time`, `button`, `label`)
-- Keyboard navigable (Tab-friendly)
-- Focus outlines visible
-- ARIA labels on interactive elements
-- Screen-reader friendly structure
+---
+
+### Time Tracking
+- Auto-updates every 60 seconds  
+- Shows:
+  - Due in minutes/hours/days  
+  - Overdue status  
+  - Completed state  
+
+---
+
+## Known Limitations
+
+- No backend storage (state resets on refresh)  
+- Single-card implementation only  
+- No form validation  
+- No animations for transitions  
+- No undo for delete/edit actions  
+
+---
+
+## Accessibility Notes
+
+- All inputs properly labeled  
+- Keyboard navigation supported  
+- Focus management in edit mode  
+- ARIA attributes for interactive controls  
+- Screen reader friendly updates  
+
+---
+
+## Responsiveness
+
+- Mobile: 320px fully supported  
+- Tablet: 768px optimized layout  
+- Desktop: 1024px centered card  
+
+### Responsive Behavior
+- Form stacks vertically on mobile  
+- Tags wrap naturally  
+- No horizontal overflow  
 
 ---
 
 ## Testing Attributes
 
-This project includes required `data-testid` attributes for automated testing:
-
+### Stage 0 (still preserved)
 - `test-todo-card`
 - `test-todo-title`
 - `test-todo-description`
@@ -96,42 +171,37 @@ This project includes required `data-testid` attributes for automated testing:
 
 ---
 
-## Live Demo
-
-You can view the live project here:  
-https://todo-itemcard.netlify.app/
-
----
-
-## How to Run
-
-1. Clone or download the project  
-2. Open the folder in VS Code  
-3. Open `index.html` in your browser  
-   - OR use the Live Server extension for auto-refresh
-
-
----
-
-## Notes
-
-- No frameworks used (pure frontend)
-- Time remaining is based on a fixed due date: March 1, 2026 18:00 UTC
-- Edit/Delete buttons are placeholders for future backend integration
+### Stage 1a additions
+- `test-todo-edit-form`
+- `test-todo-edit-title-input`
+- `test-todo-edit-description-input`
+- `test-todo-edit-priority-select`
+- `test-todo-edit-due-date-input`
+- `test-todo-save-button`
+- `test-todo-cancel-button`
+- `test-todo-status-control`
+- `test-todo-priority-indicator`
+- `test-todo-expand-toggle`
+- `test-todo-collapsible-section`
+- `test-todo-overdue-indicator`
 
 ---
 
 ## Purpose
 
-This project is built for:
+This project demonstrates:
 
-- Frontend component testing practice
-- UI/UX layout skills
-- Accessibility compliance practice
-- JavaScript DOM + time-based logic
+- Stateful UI development in vanilla JavaScript  
+- DOM synchronization patterns  
+- Accessibility-first frontend design  
+- Interactive component engineering without frameworks  
 
 ---
 
 ## Author
 
-Mbamara Joshua - Jay Tech
+Mbamara Joshua — Jay Tech  
+Frontend Developer | HNG Internship Stage 1a Submission
+
+
+
