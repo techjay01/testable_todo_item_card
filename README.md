@@ -66,6 +66,8 @@ state = {
   dueDate
 }
 
+```
+
 This ensures all UI elements stay in sync.
 
 ---
